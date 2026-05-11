@@ -4,7 +4,7 @@ Tiny comment backend for zshyang.github.io.
 
 ## Stack
 - Vercel Serverless Functions (Node 18+)
-- Upstash Redis (via Vercel Marketplace)
+- Redis (via Vercel Marketplace, node-redis client)
 
 ## Endpoints
 - `GET  /api/comments?pageId=<id>` — list non-deleted comments (admin sees all including deleted)
@@ -15,8 +15,7 @@ Tiny comment backend for zshyang.github.io.
 ## Env vars (set in Vercel dashboard)
 - `ADMIN_TOKEN` — secret bearer for admin actions
 - `IP_HASH_SALT` — salt for hashing IP → philosopher
-- `UPSTASH_REDIS_REST_URL` — provided by Upstash integration
-- `UPSTASH_REDIS_REST_TOKEN` — provided by Upstash integration
+- `REDIS_URL` — provided by Vercel Redis integration
 
 ## Auth
 Admin requests send header `X-Admin-Token: <ADMIN_TOKEN>`.

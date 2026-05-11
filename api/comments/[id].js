@@ -19,9 +19,9 @@ export default async function handler(req, res) {
     return;
   }
 
-  const redis = getRedis();
+  const redis = await getRedis();
   const key = pageKey(pageId);
-  const raw = await redis.lrange(key, 0, -1);
+  const raw = await redis.lRange(key, 0, -1);
 
   let hitIndex = -1;
   let hitItem = null;
@@ -42,7 +42,7 @@ export default async function handler(req, res) {
   if (req.method === "DELETE") {
     hitItem.deleted = true;
     hitItem.deletedAt = new Date().toISOString();
-    await redis.lset(key, hitIndex, JSON.stringify(hitItem));
+    await redis.lSet(key, hitIndex, JSON.stringify(hitItem));
     res.status(200).json({ ok: true, comment: hitItem });
     return;
   }
@@ -52,7 +52,7 @@ export default async function handler(req, res) {
     if (action === "restore") {
       hitItem.deleted = false;
       delete hitItem.deletedAt;
-      await redis.lset(key, hitIndex, JSON.stringify(hitItem));
+      await redis.lSet(key, hitIndex, JSON.stringify(hitItem));
       res.status(200).json({ ok: true, comment: hitItem });
       return;
     }

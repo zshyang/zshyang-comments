@@ -37,7 +37,7 @@ export default async function handler(req, res) {
     return;
   }
 
-  const redis = getRedis();
+  const redis = await getRedis();
   const pageId = (req.query.pageId || "").toString();
   if (!pageId || pageId.length > 200) {
     res.status(400).json({ error: "invalid pageId" });
@@ -47,7 +47,7 @@ export default async function handler(req, res) {
   const admin = isAdmin(req);
 
   if (req.method === "GET") {
-    const raw = await redis.lrange(key, 0, -1);
+    const raw = await redis.lRange(key, 0, -1);
     const items = raw.map((s) => (typeof s === "string" ? JSON.parse(s) : s));
     const out = admin
       ? items.map(toAdmin)
@@ -88,7 +88,7 @@ export default async function handler(req, res) {
       deleted: false,
       ipHash: ipHashShort
     };
-    await redis.rpush(key, JSON.stringify(comment));
+    await redis.rPush(key, JSON.stringify(comment));
     res.status(201).json({ comment: toPublic(comment) });
     return;
   }
