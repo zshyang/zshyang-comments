@@ -1,7 +1,8 @@
 import { getRedis } from "../../lib/redis.js";
-import { isAdmin, pageKey } from "../../lib/util.js";
+import { isAdmin, pageKey, applyCors } from "../../lib/util.js";
 
 export default async function handler(req, res) {
+  applyCors(req, res);
   if (req.method === "OPTIONS") {
     res.status(204).end();
     return;

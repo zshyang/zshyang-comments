@@ -5,7 +5,8 @@ import {
   isAdmin,
   newId,
   sanitizeText,
-  pageKey
+  pageKey,
+  applyCors
 } from "../lib/util.js";
 
 const RATE_LIMIT_PER_HOUR = 20;
@@ -32,6 +33,7 @@ function toAdmin(c) {
 }
 
 export default async function handler(req, res) {
+  applyCors(req, res);
   if (req.method === "OPTIONS") {
     res.status(204).end();
     return;
