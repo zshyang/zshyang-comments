@@ -41,6 +41,13 @@ export default async function handler(req, res) {
   }
 
   if (req.method === "DELETE") {
+    const hard = (req.query.hard || "").toString() === "1";
+    if (hard) {
+      const rawAtIndex = await redis.lIndex(key, hitIndex);
+      await redis.lRem(key, 1, rawAtIndex);
+      res.status(200).json({ ok: true, hardDeleted: true, comment: hitItem });
+      return;
+    }
     hitItem.deleted = true;
     hitItem.deletedAt = new Date().toISOString();
     await redis.lSet(key, hitIndex, JSON.stringify(hitItem));
